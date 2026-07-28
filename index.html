@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E7EDEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D171C" media="(prefers-color-scheme: dark)">
+<meta name="description" content="A 25-day One Piece study trainer built for reporting from One Piece Day 2026.">
+<title>Log Pose</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <!-- ─────────────────────────────── TODAY ─────────────────────────────── -->
+  <section id="view-today" class="view">
+    <header class="masthead">
+      <h1>Log Pose</h1>
+      <p id="voyage-day" class="eyebrow"></p>
+    </header>
+
+    <!-- The signature element: a Log Pose dial with one tick per day of the
+         voyage. Ticks passed are brass, ticks ahead are faint, and the needle
+         sits on today. Decorative to a screen reader, which gets the text
+         below it instead. -->
+    <div class="pose">
+      <svg id="pose-dial" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="pose-housing" cx="100" cy="100" r="78"/>
+        <circle class="pose-inner" cx="100" cy="100" r="60"/>
+        <g id="pose-ticks"></g>
+        <line id="pose-needle" class="pose-needle" x1="100" y1="56" x2="100" y2="42"/>
+      </svg>
+      <div class="pose-readout">
+        <strong id="countdown-value">--</strong>
+        <span id="countdown-label" class="eyebrow">days</span>
+      </div>
+    </div>
+    <p id="countdown-detail" class="pose-caption"></p>
+
+    <button id="start-review" class="action" type="button">Start review</button>
+    <p id="pace" class="note"></p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="eyebrow">Readiness</span>
+        <span id="readiness" class="stat-value">0%</span>
+      </div>
+      <div class="stat">
+        <span class="eyebrow">Streak</span>
+        <span id="streak" class="stat-value">0 days</span>
+      </div>
+      <div class="stat">
+        <span class="eyebrow">Last session</span>
+        <span id="last-session" class="stat-value">Not yet</span>
+      </div>
+    </div>
+
+    <h2 class="eyebrow section-head">Weakest topics first</h2>
+    <ul id="mastery-list" class="mastery"></ul>
+  </section>
+
+  <!-- ─────────────────────────────── REVIEW ─────────────────────────────── -->
+  <section id="view-review" class="view review" hidden>
+    <div class="review-bar">
+      <button id="review-exit" class="icon-button" type="button" aria-label="Close review">Close</button>
+      <span id="review-progress" class="eyebrow"></span>
+    </div>
+
+    <div id="card" class="card">
+      <img id="card-image" class="card-image" alt="" hidden>
+      <p id="card-front" class="card-front"></p>
+      <div id="card-back-wrap" class="card-back-wrap" hidden>
+        <p id="card-back" class="card-back"></p>
+        <a id="card-source" class="card-source" href="#" target="_blank" rel="noopener" hidden>Check the source</a>
+      </div>
+      <p id="card-hint" class="card-hint">Tap to reveal</p>
+    </div>
+
+    <div id="review-answers" class="answers" hidden>
+      <button id="answer-missed" class="answer answer-missed" type="button">Missed it</button>
+      <button id="answer-got" class="answer answer-got" type="button">Got it</button>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────── QUIZ ──────────────────────────────── -->
+  <section id="view-quiz" class="view" hidden>
+    <header class="masthead">
+      <h1>Quiz</h1>
+      <p class="eyebrow">Ten questions, weakest material first</p>
+    </header>
+
+    <div id="quiz-setup">
+      <label class="field">
+        <span class="eyebrow">Topic</span>
+        <select id="quiz-topic"></select>
+      </label>
+      <button id="quiz-start" class="action" type="button">Start quiz</button>
+      <p id="quiz-available" class="note"></p>
+    </div>
+
+    <div id="quiz-run" hidden>
+      <p id="quiz-progress" class="eyebrow"></p>
+      <img id="quiz-image" class="card-image" alt="" hidden>
+      <p id="quiz-question" class="card-front"></p>
+      <ul id="quiz-options" class="options"></ul>
+      <button id="quiz-next" class="action" type="button" hidden>Next question</button>
+    </div>
+
+    <div id="quiz-result" hidden>
+      <p id="quiz-score" class="quiz-score"></p>
+      <p id="quiz-breakdown" class="note"></p>
+      <button id="quiz-again" class="action" type="button">Take another</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── BROWSE ─────────────────────────────── -->
+  <section id="view-browse" class="view" hidden>
+    <header class="masthead">
+      <h1>Browse</h1>
+      <p class="eyebrow">Every card, searchable</p>
+    </header>
+
+    <input id="search" class="search" type="search" placeholder="Search names, arcs, terms" autocomplete="off">
+    <p id="search-count" class="note"></p>
+    <div id="browse-results" class="browse"></div>
+
+    <details class="backup">
+      <summary>Back up or restore progress</summary>
+      <p class="note">
+        Progress lives only in this browser. Copy your code somewhere safe, and
+        paste it back to restore. This is also how you move progress between
+        devices.
+      </p>
+      <button id="backup-copy" class="action action-quiet" type="button">Copy backup code</button>
+      <p id="backup-status" class="note"></p>
+      <textarea id="restore-input" class="restore" rows="3" placeholder="Paste a backup code here"></textarea>
+      <button id="restore-run" class="action action-quiet" type="button">Restore from code</button>
+      <p id="restore-status" class="note"></p>
+    </details>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-view="today" type="button">Today</button>
+  <button data-view="quiz" type="button">Quiz</button>
+  <button data-view="browse" type="button">Browse</button>
+</nav>
+
+<footer class="credits">
+  One Piece is created by Eiichiro Oda and published by Shueisha. Reference
+  images and facts via the One Piece Wiki. A personal study tool, not affiliated
+  with the rights holders.
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
