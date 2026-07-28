@@ -1,0 +1,185 @@
+{
+  "deckVersion": 1,
+  "cards": [
+    {
+      "id": "sh-luffy-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Monkey D. Luffy, captain of the Straw Hat Pirates.",
+      "label": "Monkey D. Luffy",
+      "image": "images/luffy.jpg",
+      "imageWiki": "Monkey D. Luffy",
+      "imageSide": "front",
+      "tags": ["luffy", "captain", "recognition"],
+      "source": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy"
+    },
+    {
+      "id": "sh-luffy-dream",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Luffy's dream?",
+      "back": "To become King of the Pirates, which in his own framing means being the freest person on the sea.",
+      "tags": ["luffy", "dream"],
+      "source": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "quiz": {
+        "question": "How does Luffy define being King of the Pirates?",
+        "distractors": [
+          "Commanding the largest fleet in the world.",
+          "Holding the highest bounty ever recorded.",
+          "Ruling every island on the Grand Line."
+        ]
+      }
+    },
+    {
+      "id": "sh-luffy-fruit",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Which Devil Fruit did Luffy eat, and what did it turn out to really be?",
+      "back": "The Gomu Gomu no Mi (Gum-Gum Fruit). It was catalogued as a Paramecia for most of the story, then revealed in chapter 1044 to be the Hito Hito no Mi, Model: Nika, a Mythical Zoan granting the powers of the Sun God Nika.",
+      "tags": ["luffy", "devil-fruit", "nika"],
+      "source": "https://onepiece.fandom.com/wiki/Gomu_Gomu_no_Mi",
+      "quiz": {
+        "question": "What is the true name of the Gum-Gum Fruit?",
+        "distractors": [
+          "Hito Hito no Mi, Model: Joy Boy",
+          "Gomu Gomu no Mi, Model: Sun God",
+          "Yami Yami no Mi, Model: Nika"
+        ]
+      }
+    },
+    {
+      "id": "sh-zoro-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Roronoa Zoro, swordsman and first mate of the Straw Hat Pirates.",
+      "label": "Roronoa Zoro",
+      "image": "images/zoro.jpg",
+      "imageWiki": "Roronoa Zoro",
+      "imageSide": "front",
+      "tags": ["zoro", "swordsman", "recognition"],
+      "source": "https://onepiece.fandom.com/wiki/Roronoa_Zoro"
+    },
+    {
+      "id": "sh-zoro-dream",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Zoro's dream, and who is it promised to?",
+      "back": "To become the world's greatest swordsman, a promise made to his childhood rival Kuina.",
+      "tags": ["zoro", "dream", "kuina"],
+      "source": "https://onepiece.fandom.com/wiki/Roronoa_Zoro"
+    },
+    {
+      "id": "sh-nami-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Nami, navigator of the Straw Hat Pirates.",
+      "label": "Nami",
+      "image": "images/nami.jpg",
+      "imageWiki": "Nami",
+      "imageSide": "front",
+      "tags": ["nami", "navigator", "recognition"],
+      "source": "https://onepiece.fandom.com/wiki/Nami"
+    },
+    {
+      "id": "sh-nami-dream",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Nami's dream?",
+      "back": "To draw a complete map of the entire world.",
+      "tags": ["nami", "dream"],
+      "source": "https://onepiece.fandom.com/wiki/Nami"
+    },
+    {
+      "id": "sh-sanji-dream",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Sanji's dream?",
+      "back": "To find the All Blue, the legendary sea where fish from all four seas gather.",
+      "tags": ["sanji", "dream", "all-blue"],
+      "source": "https://onepiece.fandom.com/wiki/Sanji"
+    },
+    {
+      "id": "sh-crew-order",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Name the ten Straw Hats in the order they joined.",
+      "back": "Luffy, Zoro, Nami, Usopp, Sanji, Chopper, Robin, Franky, Brook, Jinbe.",
+      "tags": ["crew", "roster"],
+      "source": "https://onepiece.fandom.com/wiki/Straw_Hat_Pirates",
+      "quiz": {
+        "question": "Who is the most recent member to join the Straw Hat crew?",
+        "distractors": ["Brook", "Franky", "Nico Robin"]
+      }
+    },
+    {
+      "id": "arc-romance-dawn-start",
+      "topic": "arcs",
+      "priority": 1,
+      "front": "Which arc opens the series, and where does it begin?",
+      "back": "Romance Dawn, beginning in Foosha Village in the East Blue, where Luffy sets out alone in a rowboat.",
+      "tags": ["east-blue", "opening"],
+      "source": "https://onepiece.fandom.com/wiki/Romance_Dawn_Arc"
+    },
+    {
+      "id": "arc-marineford-outcome",
+      "topic": "arcs",
+      "priority": 1,
+      "front": "How does the Marineford arc end, and what does it change?",
+      "back": "Whitebeard and Ace both die, Blackbeard takes Whitebeard's power, and the resulting collapse of the old balance opens what the story calls the New Age.",
+      "tags": ["marineford", "war", "new-age"],
+      "source": "https://onepiece.fandom.com/wiki/Marineford_Arc"
+    },
+    {
+      "id": "plot-void-century",
+      "topic": "plotlines",
+      "priority": 1,
+      "front": "What is the Void Century?",
+      "back": "A missing hundred-year stretch of history, roughly 800 to 900 years ago, erased from the record by the forerunners of the World Government. The Poneglyphs are the only surviving account of it.",
+      "tags": ["void-century", "poneglyphs", "mystery"],
+      "source": "https://onepiece.fandom.com/wiki/Void_Century"
+    },
+    {
+      "id": "plot-will-of-d",
+      "topic": "plotlines",
+      "priority": 1,
+      "front": "What is the Will of D.?",
+      "back": "An unexplained inheritance shared by characters carrying the initial D. in their names. They are called the natural enemies of the gods, and are said to be bound up in a great change to come.",
+      "tags": ["will-of-d", "mystery"],
+      "source": "https://onepiece.fandom.com/wiki/Will_of_D."
+    },
+    {
+      "id": "oda-serialization-start",
+      "topic": "oda",
+      "priority": 1,
+      "front": "When did One Piece begin serialization, and where?",
+      "back": "22 July 1997, in Shueisha's Weekly Shonen Jump. That debut date is why the franchise anniversary sits in late July.",
+      "tags": ["serialization", "jump", "anniversary"],
+      "source": "https://onepiece.fandom.com/wiki/One_Piece_(Manga)",
+      "quiz": {
+        "question": "In which magazine did One Piece begin serialization in 1997?",
+        "distractors": ["Weekly Shonen Magazine", "Monthly Shonen Jump", "Weekly Young Jump"]
+      }
+    },
+    {
+      "id": "franchise-one-piece-day-26",
+      "topic": "franchise",
+      "priority": 1,
+      "front": "When and where is ONE PIECE DAY '26, and what is the headline announcement?",
+      "back": "22 and 23 August 2026 at Makuhari Messe, halls 4 to 6. The Premiere Eve Festival runs the afternoon of the 22nd and reveals global popularity poll places 100 to 31; the main event on the 23rd reveals the top 30 alongside franchise project updates.",
+      "tags": ["one-piece-day", "event", "poll", "makuhari-messe"],
+      "source": "https://onepiece-day.onepiece-base.com/en"
+    },
+    {
+      "id": "franchise-op-fest-la-26",
+      "topic": "franchise",
+      "priority": 1,
+      "front": "What is ONE PIECE Fest 2026?",
+      "back": "The first North American One Piece fan event, held at Cosm Los Angeles in Hollywood Park on 25 and 26 August 2026, with a private VIP and press preview on the 24th.",
+      "tags": ["one-piece-fest", "event", "los-angeles"],
+      "source": "https://www.onepiece-fest.com/"
+    }
+  ]
+}
