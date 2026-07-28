@@ -10,6 +10,10 @@ Thumbs.db
 # Local Claude Code settings
 .claude/
 
+# Ephemeral per-session state, rewritten by /wrapup and /handoff. The durable
+# record is README.md plus docs/superpowers/, so this must stay untracked.
+SESSION.md
+
 # NOTE: data/ is NOT ignored here. Unlike the kindred repo (where data/ holds a
 # local SQLite database), data/ in this project holds the card deck, which is the
 # whole point of the repo and must be committed.
