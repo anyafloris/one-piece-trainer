@@ -59,18 +59,25 @@ Plain static site, no build step, no dependencies. Matches the existing
 
 ```
 one-piece-trainer/
-  index.html            app shell, all three screens
+  index.html            app shell, all four views
   app.css               styling (mobile-first)
   app.js                UI wiring, rendering, event handling
   scheduler.js          pure logic: queue building, box transitions, backup codec
   data/cards.json       the deck
+  data/order.lock       committed card-id order, guards the backup codec
   images/               about 250 JPEG thumbnails, max 480px wide
   scripts/validate.js   deck integrity gate (node, no deps)
   scripts/test-scheduler.js  assertions over scheduler.js (node, no deps)
-  scripts/fetch-images.js    one-time image fetch and resize
+  scripts/fetch-images.js    one-time image fetch and resize (shells out to sips)
   package.json          only `{"type": "module"}`, no dependencies
   README.md             how to run, study, back up, and publish
 ```
+
+The image pipeline resizes with `sips`, which ships with macOS, keeping the
+zero-dependency rule intact. JPEG rather than WebP for a checked reason: `sips
+--formats` on this machine lists WebP as read-only and JPEG as writable, so WebP
+would have required adding an encoder dependency to save about 30% per file. Not
+worth it at 480px thumbnails.
 
 **Why `scheduler.js` is separate from `app.js`:** the scheduling math is the one
 place where a silent bug ruins the whole 30 days, and it is the only part worth
@@ -81,22 +88,23 @@ by driving the real app instead.
 
 ### Screens
 
-Single page, views switched by a bottom tab bar (thumb-reachable):
+Single page. Four views, but only **three tabs** in the bottom bar
+(thumb-reachable): Today, Quiz, Browse. Review is not a tab, because Today
+already owns the entry point into it and two doors into one flow is clutter.
 
-1. **Today** (home): countdown to One Piece Day, "Start review" button with due
-   count, day streak, per-topic mastery bars, overall readiness percentage.
-   Once every card has been introduced, this view swaps its guidance to final-week
-   mode: weakest topics first, with one-tap quiz shortcuts into them.
-2. **Review**: one card at a time. Front, tap to flip, then `Got it` or
-   `Missed it`. Progress indicator for the session. No other chrome.
-3. **Quiz**: 10 multiple-choice questions, all topics or one topic. Score and
-   per-topic breakdown at the end.
-4. **Browse**: search field plus topic-grouped list, tap to expand a card with
-   its picture. This is the event-day lookup surface.
-
-If four tabs crowd the bar on a real phone, Browse becomes a search affordance on
-Today rather than a tab. Final call at implementation time, based on how it looks
-on the device.
+1. **Today** (home, tab 1): countdown to One Piece Day, "Start review" button
+   with due count, day streak, per-topic mastery bars, overall readiness
+   percentage. Once every card has been introduced, this view swaps its guidance
+   to final-week mode: weakest topics first, with one-tap quiz shortcuts.
+2. **Review** (full-screen, launched from Today, no tab bar while active): one
+   card at a time. Front, tap to flip, then `Got it` or `Missed it`. Session
+   progress indicator and an exit control. No other chrome. Exiting mid-session
+   keeps all answers already given; a session is never all-or-nothing.
+3. **Quiz** (tab 2): 10 multiple-choice questions, all topics or one topic. Score
+   and per-topic breakdown at the end.
+4. **Browse** (tab 3): search field plus topic-grouped list, tap to expand a card
+   with its picture. This is the event-day lookup surface, so it must be reachable
+   in one tap from anywhere and must never depend on a study session being active.
 
 ## 6. Data model
 
@@ -162,6 +170,12 @@ auto-generated picture-recognition questions. Auto-generated recognition
 questions take their three distractors from other cards in the same topic, which
 keeps them plausible without hand authoring.
 
+Cards are authored one topic at a time, and each topic batch is validated and
+committed before the next begins. This is not just project hygiene: a wrong fact
+is far cheaper to catch inside a 40-card batch that was just researched than
+inside a 430-card dump, and topic-sized commits keep the deck reviewable if Anya
+wants to spot-check the content herself.
+
 ### Accuracy approach
 
 Two safeguards, because these facts will be said in public:
@@ -204,10 +218,17 @@ Daily queue construction:
 `newPerDay` is computed from the calendar rather than hardcoded:
 
 ```
-daysLeft   = max(1, daysUntil(EVENT_DATE) - 7)     // reserve a 7-day review buffer
-needed     = ceil(unseenCount / daysLeft)
-newPerDay  = clamp(needed, 5, 30)
+if unseenCount == 0:  newPerDay = 0               // deck fully introduced, review only
+else:
+  daysLeft  = max(1, daysUntil(EVENT_DATE) - 7)   // reserve a 7-day review buffer
+  needed    = ceil(unseenCount / daysLeft)
+  newPerDay = clamp(needed, 5, 30)
 ```
+
+The `unseenCount == 0` guard is not decorative: without it the floor of 5 keeps
+asking for new cards after the deck is exhausted, and past the event date
+`daysUntil` goes negative, which the `max(1, ...)` then silently turns into
+"introduce everything today". Both cases are covered by tests in section 11.
 
 If `needed` exceeds 30, the schedule cannot fit the full deck and the app says so
 plainly on Today: it front-loads priority 1, then 2, and states that some
@@ -224,6 +245,12 @@ dates, streak days and the backup base date are all logical day keys computed
 once in local time. This is the same defect class as Balm's OI-246: recomputing a
 logical day from a stored instant drifts across timezones and midnight boundaries,
 which here would corrupt a study streak or hide a day's queue.
+
+**Streak** means consecutive local-date keys on which at least one card was
+answered, in review or in a quiz. Answering three cards counts; the queue does not
+have to be cleared. There is no grace day. A generous definition is the right call
+because the streak's only job is to get her to open the app daily, and a streak
+that punishes a busy Tuesday is the thing people quit on.
 
 ### Quiz mode and readiness
 
@@ -259,10 +286,17 @@ OP1|<deckVersion>|<baseDateKey>|<payload>
 for unseen). About 430 cards yields roughly 900 characters, which is pasteable
 rather than a wall of JSON.
 
-Restore is all-or-nothing and validated before it is applied: header must match,
-payload length must match the current deck, characters must be in range. A
-mismatched `deckVersion` restores by position for the overlapping prefix and
-reports how many newer cards were left unseen, rather than refusing outright.
+Restore is all-or-nothing and fully validated before anything is applied. The
+header must parse, the payload length must be even and no longer than the current
+deck (two characters per card), the base date must be a valid date key, and every
+character must be in range. Any failure applies nothing and names the reason.
+
+A payload shorter than the current deck is valid, not an error: it means the
+backup predates a deck update. It restores by position across the prefix it
+covers, and the app reports how many newer cards were left unseen. This is the
+whole reason the card order is append-only. Without that guarantee a positional
+restore would map progress onto the wrong cards, which is worse than refusing,
+because it fails silently and looks like it worked.
 
 ## 10. Error handling
 
@@ -278,14 +312,22 @@ reports how many newer cards were left unseen, rather than refusing outright.
 
 Nothing ships on "I believe this works".
 
-1. `node scripts/validate.js`: unique ids, required fields present, `topic` and
-   `priority` in range, every referenced image file exists, `order.lock` still
-   matches, every card carrying a number or date has a `source`. Non-zero exit
-   on any failure.
+1. `node scripts/validate.js`, in two tiers so the gate stays runnable:
+   - **Fatal (non-zero exit):** duplicate or non-ASCII ids, missing required
+     fields, `topic` or `priority` out of range, a referenced image file that does
+     not exist, `order.lock` mismatch, a `quiz` block without exactly three
+     distractors, or a distractor equal to the correct answer.
+   - **Warning (exit zero, printed list):** a card whose text contains a digit or
+     a year but has no `source`. This is a digit heuristic, so it will flag
+     harmless cases like "one of five". It exists to make an unsourced factual
+     claim visible before it is said on camera, which a human then judges. Making
+     it fatal would mean either a per-card opt-out field or authors deleting
+     numbers to appease the linter.
 2. `node scripts/test-scheduler.js`: assertions over the pure functions. Box
    transitions in both directions, relearn queued exactly once, queue ordering
-   and session cap, `newPerDay` math including the compressed-calendar clamp,
-   backup encode and decode round-trip, corrupt-code rejection, date-key
+   and session cap, `newPerDay` math including the compressed-calendar clamp, the
+   `unseenCount == 0` case, a past `EVENT_DATE`, backup encode and decode
+   round-trip, short-payload prefix restore, corrupt-code rejection, and date-key
    arithmetic across a month boundary.
 3. Browser drive by Claude before handoff: a full review session, a quiz round,
    backup then restore into a cleared store, browse search, and a forced image
@@ -295,14 +337,20 @@ Nothing ships on "I believe this works".
 
 ## 12. Open items
 
-1. **One Piece Day 2026 exact date.** Verified by web search at implementation
-   start, not guessed. Anya put the event about a month out, while the franchise
-   has historically held it in early August, so this needs reconciling before the
-   countdown is trusted. `EVENT_DATE` is a single constant, and section 8's
-   `newPerDay` math already adapts if the real date is nearer than 30 days.
-2. **App name.** Working title "Log Pose". Free to change; it appears in
-   `index.html` and `README.md` only.
-3. **Repo name.** `one-piece-trainer`, which becomes part of the published URL.
+One genuinely open item:
+
+1. **One Piece Day 2026 exact date, and Anya's reporting dates.** Verified by web
+   search at implementation start, never guessed. Anya put the event about a month
+   out, while the franchise has historically held it in early August, so the two
+   need reconciling before the countdown means anything. If the real date is
+   nearer than 30 days, section 8's `newPerDay` math absorbs it and the app says
+   the schedule is compressed rather than pretending otherwise. `EVENT_DATE` is a
+   single constant in `app.js`.
+
+Settled by the approved design, and noted here only because both are trivially
+reversible: the app is named **Log Pose** (appears in `index.html` and
+`README.md` only), and the repo is **`one-piece-trainer`**, which becomes part of
+the published URL.
 
 ## 13. Accepted risks
 
