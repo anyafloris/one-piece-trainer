@@ -11,7 +11,11 @@
       "image": "images/luffy.jpg",
       "imageWiki": "Monkey D. Luffy",
       "imageSide": "front",
-      "tags": ["luffy", "captain", "recognition"],
+      "tags": [
+        "luffy",
+        "captain",
+        "recognition"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy"
     },
     {
@@ -20,7 +24,10 @@
       "priority": 1,
       "front": "What is Luffy's dream?",
       "back": "To become King of the Pirates, which in his own framing means being the freest person on the sea.",
-      "tags": ["luffy", "dream"],
+      "tags": [
+        "luffy",
+        "dream"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
       "quiz": {
         "question": "How does Luffy define being King of the Pirates?",
@@ -37,7 +44,11 @@
       "priority": 1,
       "front": "Which Devil Fruit did Luffy eat, and what did it turn out to really be?",
       "back": "The Gomu Gomu no Mi (Gum-Gum Fruit). It was catalogued as a Paramecia for most of the story, then revealed in chapter 1044 to be the Hito Hito no Mi, Model: Nika, a Mythical Zoan granting the powers of the Sun God Nika.",
-      "tags": ["luffy", "devil-fruit", "nika"],
+      "tags": [
+        "luffy",
+        "devil-fruit",
+        "nika"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Gomu_Gomu_no_Mi",
       "quiz": {
         "question": "What is the true name of the Gum-Gum Fruit?",
@@ -58,7 +69,11 @@
       "image": "images/zoro.jpg",
       "imageWiki": "Roronoa Zoro",
       "imageSide": "front",
-      "tags": ["zoro", "swordsman", "recognition"],
+      "tags": [
+        "zoro",
+        "swordsman",
+        "recognition"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Roronoa_Zoro"
     },
     {
@@ -67,7 +82,11 @@
       "priority": 1,
       "front": "What is Zoro's dream, and who is it promised to?",
       "back": "To become the world's greatest swordsman, a promise made to his childhood rival Kuina.",
-      "tags": ["zoro", "dream", "kuina"],
+      "tags": [
+        "zoro",
+        "dream",
+        "kuina"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Roronoa_Zoro"
     },
     {
@@ -80,7 +99,11 @@
       "image": "images/nami.jpg",
       "imageWiki": "Nami",
       "imageSide": "front",
-      "tags": ["nami", "navigator", "recognition"],
+      "tags": [
+        "nami",
+        "navigator",
+        "recognition"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Nami"
     },
     {
@@ -89,7 +112,10 @@
       "priority": 1,
       "front": "What is Nami's dream?",
       "back": "To draw a complete map of the entire world.",
-      "tags": ["nami", "dream"],
+      "tags": [
+        "nami",
+        "dream"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Nami"
     },
     {
@@ -98,7 +124,11 @@
       "priority": 1,
       "front": "What is Sanji's dream?",
       "back": "To find the All Blue, the legendary sea where fish from all four seas gather.",
-      "tags": ["sanji", "dream", "all-blue"],
+      "tags": [
+        "sanji",
+        "dream",
+        "all-blue"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Sanji"
     },
     {
@@ -107,11 +137,18 @@
       "priority": 1,
       "front": "Name the ten Straw Hats in the order they joined.",
       "back": "Luffy, Zoro, Nami, Usopp, Sanji, Chopper, Robin, Franky, Brook, Jinbe.",
-      "tags": ["crew", "roster"],
+      "tags": [
+        "crew",
+        "roster"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Straw_Hat_Pirates",
       "quiz": {
         "question": "Who is the most recent member to join the Straw Hat crew?",
-        "distractors": ["Brook", "Franky", "Nico Robin"]
+        "distractors": [
+          "Brook",
+          "Franky",
+          "Nico Robin"
+        ]
       }
     },
     {
@@ -120,7 +157,10 @@
       "priority": 1,
       "front": "Which arc opens the series, and where does it begin?",
       "back": "Romance Dawn, beginning in Foosha Village in the East Blue, where Luffy sets out alone in a rowboat.",
-      "tags": ["east-blue", "opening"],
+      "tags": [
+        "east-blue",
+        "opening"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Romance_Dawn_Arc"
     },
     {
@@ -129,7 +169,11 @@
       "priority": 1,
       "front": "How does the Marineford arc end, and what does it change?",
       "back": "Whitebeard and Ace both die, Blackbeard takes Whitebeard's power, and the resulting collapse of the old balance opens what the story calls the New Age.",
-      "tags": ["marineford", "war", "new-age"],
+      "tags": [
+        "marineford",
+        "war",
+        "new-age"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Marineford_Arc"
     },
     {
@@ -138,7 +182,11 @@
       "priority": 1,
       "front": "What is the Void Century?",
       "back": "A missing hundred-year stretch of history, roughly 800 to 900 years ago, erased from the record by the forerunners of the World Government. The Poneglyphs are the only surviving account of it.",
-      "tags": ["void-century", "poneglyphs", "mystery"],
+      "tags": [
+        "void-century",
+        "poneglyphs",
+        "mystery"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Void_Century"
     },
     {
@@ -147,7 +195,10 @@
       "priority": 1,
       "front": "What is the Will of D.?",
       "back": "An unexplained inheritance shared by characters carrying the initial D. in their names. They are called the natural enemies of the gods, and are said to be bound up in a great change to come.",
-      "tags": ["will-of-d", "mystery"],
+      "tags": [
+        "will-of-d",
+        "mystery"
+      ],
       "source": "https://onepiece.fandom.com/wiki/Will_of_D."
     },
     {
@@ -156,11 +207,19 @@
       "priority": 1,
       "front": "When did One Piece begin serialization, and where?",
       "back": "22 July 1997, in Shueisha's Weekly Shonen Jump. That debut date is why the franchise anniversary sits in late July.",
-      "tags": ["serialization", "jump", "anniversary"],
+      "tags": [
+        "serialization",
+        "jump",
+        "anniversary"
+      ],
       "source": "https://onepiece.fandom.com/wiki/One_Piece_(Manga)",
       "quiz": {
         "question": "In which magazine did One Piece begin serialization in 1997?",
-        "distractors": ["Weekly Shonen Magazine", "Monthly Shonen Jump", "Weekly Young Jump"]
+        "distractors": [
+          "Weekly Shonen Magazine",
+          "Monthly Shonen Jump",
+          "Weekly Young Jump"
+        ]
       }
     },
     {
@@ -169,7 +228,12 @@
       "priority": 1,
       "front": "When and where is ONE PIECE DAY '26, and what is the headline announcement?",
       "back": "22 and 23 August 2026 at Makuhari Messe, halls 4 to 6. The Premiere Eve Festival runs the afternoon of the 22nd and reveals global popularity poll places 100 to 31; the main event on the 23rd reveals the top 30 alongside franchise project updates.",
-      "tags": ["one-piece-day", "event", "poll", "makuhari-messe"],
+      "tags": [
+        "one-piece-day",
+        "event",
+        "poll",
+        "makuhari-messe"
+      ],
       "source": "https://onepiece-day.onepiece-base.com/en"
     },
     {
@@ -178,8 +242,423 @@
       "priority": 1,
       "front": "What is ONE PIECE Fest 2026?",
       "back": "The first North American One Piece fan event, held at Cosm Los Angeles in Hollywood Park on 25 and 26 August 2026, with a private VIP and press preview on the 24th.",
-      "tags": ["one-piece-fest", "event", "los-angeles"],
+      "tags": [
+        "one-piece-fest",
+        "event",
+        "los-angeles"
+      ],
       "source": "https://www.onepiece-fest.com/"
+    },
+    {
+      "id": "sh-usopp-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Usopp, sniper of the Straw Hat Pirates.",
+      "label": "Usopp",
+      "image": "images/usopp.jpg",
+      "imageWiki": "Usopp",
+      "imageSide": "front",
+      "tags": [
+        "usopp",
+        "sniper",
+        "recognition"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Usopp"
+    },
+    {
+      "id": "sh-sanji-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Sanji, cook of the Straw Hat Pirates.",
+      "label": "Sanji",
+      "image": "images/sanji.jpg",
+      "imageWiki": "Sanji",
+      "imageSide": "front",
+      "tags": [
+        "sanji",
+        "cook",
+        "recognition"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Sanji"
+    },
+    {
+      "id": "sh-chopper-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Tony Tony Chopper, doctor of the Straw Hat Pirates.",
+      "label": "Tony Tony Chopper",
+      "image": "images/chopper.jpg",
+      "imageWiki": "Tony Tony Chopper",
+      "imageSide": "front",
+      "tags": [
+        "chopper",
+        "doctor",
+        "recognition"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper"
+    },
+    {
+      "id": "sh-robin-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Nico Robin, archaeologist of the Straw Hat Pirates.",
+      "label": "Nico Robin",
+      "image": "images/robin.jpg",
+      "imageWiki": "Nico Robin",
+      "imageSide": "front",
+      "tags": [
+        "robin",
+        "archaeologist",
+        "recognition"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Nico_Robin"
+    },
+    {
+      "id": "sh-franky-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Franky, shipwright of the Straw Hat Pirates.",
+      "label": "Franky",
+      "image": "images/franky.jpg",
+      "imageWiki": "Franky",
+      "imageSide": "front",
+      "tags": [
+        "franky",
+        "shipwright",
+        "recognition"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Franky"
+    },
+    {
+      "id": "sh-brook-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Brook, musician of the Straw Hat Pirates.",
+      "label": "Brook",
+      "image": "images/brook.jpg",
+      "imageWiki": "Brook",
+      "imageSide": "front",
+      "tags": [
+        "brook",
+        "musician",
+        "recognition"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Brook"
+    },
+    {
+      "id": "sh-jinbe-recognition",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Who is this?",
+      "back": "Jinbe, helmsman of the Straw Hat Pirates and the first fish-man to join the crew.",
+      "label": "Jinbe",
+      "image": "images/jinbe.jpg",
+      "imageWiki": "Jinbe",
+      "imageSide": "front",
+      "tags": [
+        "jinbe",
+        "helmsman",
+        "fish-man",
+        "recognition"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Jinbe"
+    },
+    {
+      "id": "sh-luffy-epithet",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Luffy's epithet?",
+      "back": "Straw Hat Luffy.",
+      "tags": [
+        "luffy",
+        "epithet"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "quiz": {
+        "question": "Which crew member is known as Straw Hat?",
+        "distractors": [
+          "Roronoa Zoro",
+          "Sanji",
+          "Usopp"
+        ]
+      }
+    },
+    {
+      "id": "sh-zoro-epithet",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Zoro's epithet?",
+      "back": "Pirate Hunter Zoro, from his days hunting pirates for bounties before joining Luffy.",
+      "tags": [
+        "zoro",
+        "epithet"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Roronoa_Zoro",
+      "quiz": {
+        "question": "Whose epithet is Pirate Hunter?",
+        "distractors": [
+          "Sanji",
+          "Jinbe",
+          "Franky"
+        ]
+      }
+    },
+    {
+      "id": "sh-nami-epithet",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Nami's epithet?",
+      "back": "Cat Burglar Nami.",
+      "tags": [
+        "nami",
+        "epithet"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Nami",
+      "quiz": {
+        "question": "Which crew member is known as Cat Burglar?",
+        "distractors": [
+          "Nico Robin",
+          "Brook",
+          "Tony Tony Chopper"
+        ]
+      }
+    },
+    {
+      "id": "sh-usopp-epithet",
+      "topic": "straw-hats",
+      "priority": 2,
+      "front": "What is Usopp's epithet?",
+      "back": "God Usopp, a title he picked up from the people of Dressrosa.",
+      "tags": [
+        "usopp",
+        "epithet",
+        "dressrosa"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Usopp"
+    },
+    {
+      "id": "sh-sanji-epithet",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Sanji's epithet?",
+      "back": "Black Leg Sanji, after his kicking style.",
+      "tags": [
+        "sanji",
+        "epithet"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Sanji",
+      "quiz": {
+        "question": "Whose epithet is Black Leg?",
+        "distractors": [
+          "Roronoa Zoro",
+          "Jinbe",
+          "Usopp"
+        ]
+      }
+    },
+    {
+      "id": "sh-chopper-epithet",
+      "topic": "straw-hats",
+      "priority": 2,
+      "front": "What is Chopper's epithet?",
+      "back": "Cotton Candy Lover Chopper.",
+      "tags": [
+        "chopper",
+        "epithet"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper"
+    },
+    {
+      "id": "sh-robin-epithet",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What are Nico Robin's two epithets, and where does each come from?",
+      "back": "Devil Child, given to her as a hunted eight-year-old survivor of Ohara, and Light of the Revolution, from her time with the Revolutionary Army.",
+      "tags": [
+        "robin",
+        "epithet",
+        "ohara"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Nico_Robin"
+    },
+    {
+      "id": "sh-franky-epithet",
+      "topic": "straw-hats",
+      "priority": 2,
+      "front": "What is Franky's epithet?",
+      "back": "Iron Man Franky.",
+      "tags": [
+        "franky",
+        "epithet"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Franky"
+    },
+    {
+      "id": "sh-brook-epithet",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Brook's epithet, and what does he do with it?",
+      "back": "Soul King Brook. He became a genuine music superstar during the two-year timeskip, which is why the world knows his face.",
+      "tags": [
+        "brook",
+        "epithet",
+        "timeskip"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Brook",
+      "quiz": {
+        "question": "Which crew member is known as Soul King?",
+        "distractors": [
+          "Franky",
+          "Sanji",
+          "Jinbe"
+        ]
+      }
+    },
+    {
+      "id": "sh-luffy-bounty",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Luffy's current bounty?",
+      "back": "3,000,000,000 berries, set after the events of Wano.",
+      "tags": [
+        "luffy",
+        "bounty",
+        "wano"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "quiz": {
+        "question": "What is Luffy's current bounty?",
+        "distractors": [
+          "1,500,000,000 berries",
+          "2,000,000,000 berries",
+          "5,000,000,000 berries"
+        ]
+      }
+    },
+    {
+      "id": "sh-zoro-bounty",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Zoro's current bounty?",
+      "back": "1,111,000,000 berries.",
+      "tags": [
+        "zoro",
+        "bounty"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Roronoa_Zoro"
+    },
+    {
+      "id": "sh-sanji-bounty",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What is Sanji's current bounty?",
+      "back": "1,032,000,000 berries.",
+      "tags": [
+        "sanji",
+        "bounty"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Sanji"
+    },
+    {
+      "id": "sh-jinbe-bounty",
+      "topic": "straw-hats",
+      "priority": 2,
+      "front": "What is Jinbe's current bounty?",
+      "back": "1,100,000,000 berries, the highest in the crew after Luffy, Zoro and Sanji.",
+      "tags": [
+        "jinbe",
+        "bounty"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Jinbe"
+    },
+    {
+      "id": "sh-usopp-bounty",
+      "topic": "straw-hats",
+      "priority": 2,
+      "front": "What is Usopp's current bounty?",
+      "back": "500,000,000 berries, largely credited to his God Usopp reputation from Dressrosa.",
+      "tags": [
+        "usopp",
+        "bounty"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Usopp"
+    },
+    {
+      "id": "sh-franky-bounty",
+      "topic": "straw-hats",
+      "priority": 3,
+      "front": "What is Franky's current bounty?",
+      "back": "394,000,000 berries.",
+      "tags": [
+        "franky",
+        "bounty"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Franky"
+    },
+    {
+      "id": "sh-brook-bounty",
+      "topic": "straw-hats",
+      "priority": 3,
+      "front": "What is Brook's current bounty?",
+      "back": "383,000,000 berries.",
+      "tags": [
+        "brook",
+        "bounty"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Brook"
+    },
+    {
+      "id": "sh-robin-role",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "Why is Nico Robin indispensable to the crew's goal?",
+      "back": "She is the only living person who can read Poneglyphs, which is the only way to find Laugh Tale and therefore the One Piece.",
+      "tags": [
+        "robin",
+        "poneglyphs",
+        "laugh-tale"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Nico_Robin",
+      "quiz": {
+        "question": "Who is the only living person able to read Poneglyphs?",
+        "distractors": [
+          "Nami",
+          "Brook",
+          "Jinbe"
+        ]
+      }
+    },
+    {
+      "id": "sh-jinbe-role",
+      "topic": "straw-hats",
+      "priority": 1,
+      "front": "What was Jinbe before he joined the Straw Hats?",
+      "back": "A member of the Seven Warlords of the Sea and captain of the Sun Pirates. He is the crew's helmsman and its first fish-man.",
+      "tags": [
+        "jinbe",
+        "warlord",
+        "sun-pirates"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Jinbe"
+    },
+    {
+      "id": "sh-chopper-oddity",
+      "topic": "straw-hats",
+      "priority": 2,
+      "front": "Why does the World Government not take Chopper seriously?",
+      "back": "His wanted poster treats him as the crew's pet rather than a member, and his bounty has stayed a token amount because of it.",
+      "tags": [
+        "chopper",
+        "bounty",
+        "wanted-poster"
+      ],
+      "source": "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper"
     }
   ]
 }
