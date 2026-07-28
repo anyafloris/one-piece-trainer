@@ -1,0 +1,15 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+
+# Local Claude Code settings
+.claude/
+
+# NOTE: data/ is NOT ignored here. Unlike the kindred repo (where data/ holds a
+# local SQLite database), data/ in this project holds the card deck, which is the
+# whole point of the repo and must be committed.
