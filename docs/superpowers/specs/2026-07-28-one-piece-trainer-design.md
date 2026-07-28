@@ -263,24 +263,38 @@ time is seen on `t`, `t+2`, `t+6`, `t+14`, `t+30`: about four exposures inside t
 window, plus roughly 1.5 more at a realistic miss rate, so call it 5.5 exposures
 per card.
 
-That makes the arithmetic unforgiving:
+The figures below are **measured**, not estimated: `scripts/test-scheduler.js`
+simulates 25 days of real sessions against the real scheduler (12s per card, every
+fourth answer wrong) and asserts these invariants, so the spec cannot drift from
+the behaviour.
 
-| Scheduled cards | New per day | Exposures over 25 days | Cards per day | Minutes at 12s |
+| Deck scheduled | Cards/day | Minutes at 12s | Introduced by event day | Never seen |
 |---|---|---|---|---|
-| 440 (whole deck) | 25 | about 2420 | about 97 | about 19 |
-| 300 (priority 1 and 2) | 17 | about 1650 | about 66 | about 13 |
+| 150 (release 1) | 34 | about 7 | 150 | 0 |
+| 300 (full core) | 57 | about 11 | 282 | 18 |
+| 440 (whole deck) | 61 | about 12 | 293 | 147 |
 
-Scheduling the whole deck overshoots the agreed 10 to 15 minute budget by half
-again, and a budget that is quietly exceeded is how a 25-day habit dies on day 8.
-Scoping to the core keeps the daily cost inside what was actually agreed, keeps the
-65-card session cap meaningful rather than permanently saturated, and costs nothing
-in coverage: every authored card is still searchable in Browse, which is the
-surface that matters at the event itself.
+**The cost of an oversized deck is coverage, not time.** This is the opposite of
+what two earlier drafts of this section assumed, and it matters. Because sessions
+are capped at 65 cards, daily time stays bounded no matter how large the deck gets:
+all three rows land between 7 and 12 minutes. What actually degrades is what she
+ever sees. At 440 scheduled cards, 147 of them never enter rotation before the
+event, and nothing in the app looks wrong: sessions still finish, the streak still
+grows, the pace line still reads plausibly. A deck that quietly strands a third of
+itself is far more dangerous than one that runs long, because a long session is
+something she would notice and tell me about.
 
-An earlier draft of this section claimed 55 to 65 cards per day for the full deck.
-That was an estimate rather than a calculation, and it was wrong by about 40%. The
-table above is the calculation, and `scripts/test-scheduler.js` asserts against it
-so the claim cannot drift back.
+Two corrections landed here, and both came from actually computing rather than
+estimating. The first draft claimed 55 to 65 cards per day for the full deck, by
+estimate. The second claimed about 97 per day and about 19 minutes, by arithmetic
+that ignored the session cap. The measured answer is 61 per day and about 12
+minutes, with 147 cards stranded. The lesson worth keeping: this system has a
+saturating constraint in it, and arithmetic that ignores a saturating constraint
+predicts the wrong failure mode, not just the wrong magnitude.
+
+Release 1 is therefore sized at about 150 cards, where the whole deck enters
+rotation with time to spare. The deck grows from there, and the same test re-runs
+after each authoring pass to confirm nothing has started to strand.
 
 **Dates are stored as local-date keys (`YYYY-MM-DD`), never as timestamps.** Due
 dates, streak days and the backup base date are all logical day keys computed

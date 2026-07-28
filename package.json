@@ -1,0 +1,12 @@
+{
+  "name": "one-piece-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test-scheduler.js",
+    "validate": "node scripts/validate.js",
+    "images": "node scripts/fetch-images.js",
+    "serve": "python3 -m http.server 8123"
+  }
+}
