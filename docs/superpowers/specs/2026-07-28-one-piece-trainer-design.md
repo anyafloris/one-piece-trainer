@@ -47,7 +47,7 @@ Deliberately excluded, each recoverable later if the 30 days reveal a real need:
 |---|---|---|
 | Story coverage | Everything, including current manga (Final Saga / Elbaph) | Anime-only and spoiler-light coverage both leave gaps precisely where event announcements will land. Spoilers accepted. |
 | Primary device | Phone | Laptop-only is simpler to deliver but studying only happens at a desk, which kills a 30-day habit. |
-| Daily budget | 10 to 15 min, deck about 430 cards | 20 to 30 min (600+ cards) risks abandonment; 5 min (250 cards) underserves reporting depth. |
+| Daily budget | 10 to 15 min, deck about 440 cards | 20 to 30 min (600+ cards) risks abandonment; 5 min (250 cards) underserves reporting depth. |
 | Study mechanics | Flashcards drive learning, quiz checks readiness | Quiz-first trains 1-of-4 recognition, which is weaker than cold recall and does not match live reporting. Flashcards-only gives no readiness signal. |
 | Hosting and images | Public GitHub Pages repo, thumbnails committed locally | Claude Artifact: cannot load remote images, so all art must be inlined, giving a 3 to 5 MB page that is slow on cellular and awkward to update. Local file plus wiki hotlinks: link rot mid-month and manual AirDrop for every update. |
 | Spaced repetition | Five-box Leitner | SM-2 / FSRS optimize multi-year retention and need tuning; for a fixed 30-day horizon they add algorithmic risk for negligible gain. |
@@ -151,7 +151,7 @@ existing ids never move position. `validate.js` enforces this by comparing again
 a committed `data/order.lock` list of ids. This is what makes the compact backup
 code in section 9 safe.
 
-## 7. Deck composition (about 430 cards)
+## 7. Deck composition (about 440 cards)
 
 | Topic key | Cards | Scope |
 |---|---|---|
@@ -163,7 +163,20 @@ code in section 9 safe.
 | `places` | 30 | Grand Line structure, Red Line, Calm Belt, key islands, the four seas |
 | `items-ships` | 20 | Going Merry, Thousand Sunny, named weapons, treasures |
 | `oda` | 30 | Career, SBS, records, work habits, Jump history, influences |
-| `franchise` | 20 | Films, live action, milestones, One Piece Day history, current releases |
+| `franchise` | 30 | Films, live action, milestones, One Piece Day history, current releases, and the global popularity polls |
+
+Total is about 440 cards, of which roughly 300 are priority 1 or 2 (the scheduled
+core, section 8) and roughly 140 are priority 3 (authored and searchable, drilled
+only if she runs ahead).
+
+**Popularity-poll coverage is deliberate, not trivia.** The verified event program
+(section 12) makes the 2nd Global Character Popularity Poll the headline: places
+100 to 31 on August 22, the top 30 on August 23. A live countdown through 100
+characters is a face-and-name recognition test under time pressure, and the
+obvious question asked of any reporter covering it is how a placement compares to
+the first global poll in 2021. So the deck carries the 2021 results and poll
+mechanics, and character cards lean toward picture-recognition fronts rather than
+prose recall wherever a face is the thing being tested.
 
 Quiz coverage target: roughly 180 authored `quiz` blocks plus roughly 150
 auto-generated picture-recognition questions. Auto-generated recognition
@@ -173,7 +186,7 @@ keeps them plausible without hand authoring.
 Cards are authored one topic at a time, and each topic batch is validated and
 committed before the next begins. This is not just project hygiene: a wrong fact
 is far cheaper to catch inside a 40-card batch that was just researched than
-inside a 430-card dump, and topic-sized commits keep the deck reviewable if Anya
+inside a 440-card dump, and topic-sized commits keep the deck reviewable if Anya
 wants to spot-check the content herself.
 
 ### Accuracy approach
@@ -218,27 +231,56 @@ Daily queue construction:
 `newPerDay` is computed from the calendar rather than hardcoded:
 
 ```
-if unseenCount == 0:  newPerDay = 0               // deck fully introduced, review only
+scope = unseen cards with priority <= 2           // the scheduled core
+if scope is empty:  scope = unseen priority 3     // stretch material, pulled in when ahead
+if scope is empty:  newPerDay = 0                 // whole deck introduced, review only
 else:
   daysLeft  = max(1, daysUntil(EVENT_DATE) - 7)   // reserve a 7-day review buffer
-  needed    = ceil(unseenCount / daysLeft)
+  needed    = ceil(count(scope) / daysLeft)
   newPerDay = clamp(needed, 5, 30)
 ```
 
-The `unseenCount == 0` guard is not decorative: without it the floor of 5 keeps
+The empty-scope guards are not decorative: without them the floor of 5 keeps
 asking for new cards after the deck is exhausted, and past the event date
 `daysUntil` goes negative, which the `max(1, ...)` then silently turns into
 "introduce everything today". Both cases are covered by tests in section 11.
 
-If `needed` exceeds 30, the schedule cannot fit the full deck and the app says so
-plainly on Today: it front-loads priority 1, then 2, and states that some
-priority 3 cards may not be introduced before the event. This keeps the tool
-honest under a compressed calendar instead of silently dropping material, and it
-is why `EVENT_DATE` uncertainty (section 12) does not break the design.
+If `needed` exceeds 30 the schedule cannot fit even the core, and the app says so
+plainly on Today: it front-loads priority 1 and states that some priority 2
+material may not be introduced before the event. This keeps the tool honest under
+a compressed calendar instead of silently dropping material.
 
-At about 430 cards and 20 new per day the deck is fully introduced around day 22,
-leaving a review-only buffer week. Steady-state daily load lands near 55 to 65
-cards, which at roughly 12 seconds per card is the 10 to 15 minute target.
+### Why scheduling is scoped to priority 1 and 2
+
+Scheduled introduction covers the priority 1 and 2 core, about 300 cards.
+Priority 3 is authored, searchable and quizzable from day one, but enters the
+review rotation only once the core is exhausted.
+
+This falls out of the verified calendar (section 12). One Piece Day '26 is 25 days
+out, not 30, and the daily cost of a card is not one exposure but its whole
+interval trajectory. A card introduced on day `t` and answered correctly every
+time is seen on `t`, `t+2`, `t+6`, `t+14`, `t+30`: about four exposures inside the
+window, plus roughly 1.5 more at a realistic miss rate, so call it 5.5 exposures
+per card.
+
+That makes the arithmetic unforgiving:
+
+| Scheduled cards | New per day | Exposures over 25 days | Cards per day | Minutes at 12s |
+|---|---|---|---|---|
+| 440 (whole deck) | 25 | about 2420 | about 97 | about 19 |
+| 300 (priority 1 and 2) | 17 | about 1650 | about 66 | about 13 |
+
+Scheduling the whole deck overshoots the agreed 10 to 15 minute budget by half
+again, and a budget that is quietly exceeded is how a 25-day habit dies on day 8.
+Scoping to the core keeps the daily cost inside what was actually agreed, keeps the
+65-card session cap meaningful rather than permanently saturated, and costs nothing
+in coverage: every authored card is still searchable in Browse, which is the
+surface that matters at the event itself.
+
+An earlier draft of this section claimed 55 to 65 cards per day for the full deck.
+That was an estimate rather than a calculation, and it was wrong by about 40%. The
+table above is the calculation, and `scripts/test-scheduler.js` asserts against it
+so the claim cannot drift back.
 
 **Dates are stored as local-date keys (`YYYY-MM-DD`), never as timestamps.** Due
 dates, streak days and the backup base date are all logical day keys computed
@@ -283,7 +325,7 @@ OP1|<deckVersion>|<baseDateKey>|<payload>
 
 `payload` holds two characters per card in deck order: box digit (`0` for unseen,
 `1` to `5`), then days-until-due as a single base36 character clamped to 35 (`0`
-for unseen). About 430 cards yields roughly 900 characters, which is pasteable
+for unseen). About 440 cards yields roughly 900 characters, which is pasteable
 rather than a wall of JSON.
 
 Restore is all-or-nothing and fully validated before anything is applied. The
@@ -326,26 +368,48 @@ Nothing ships on "I believe this works".
 2. `node scripts/test-scheduler.js`: assertions over the pure functions. Box
    transitions in both directions, relearn queued exactly once, queue ordering
    and session cap, `newPerDay` math including the compressed-calendar clamp, the
-   `unseenCount == 0` case, a past `EVENT_DATE`, backup encode and decode
-   round-trip, short-payload prefix restore, corrupt-code rejection, and date-key
-   arithmetic across a month boundary.
+   empty-scope cases (core exhausted, then whole deck exhausted), a past
+   `EVENT_DATE`, priority-scoped introduction (priority 3 held back until the
+   priority 1 and 2 core is exhausted, then pulled in), the section 8 load table
+   reproduced from the interval schedule, backup encode and decode round-trip,
+   short-payload prefix restore, corrupt-code rejection, and date-key arithmetic
+   across a month boundary.
 3. Browser drive by Claude before handoff: a full review session, a quiz round,
    backup then restore into a cleared store, browse search, and a forced image
    failure.
 4. One consolidated phone smoke checklist for Anya at the end, per the
    device-independent-first rule: no interleaved device pauses during the build.
 
-## 12. Open items
+## 12. Event dates (verified, was open)
 
-One genuinely open item:
+Resolved by web search on 2026-07-28, before any code was planned around it.
 
-1. **One Piece Day 2026 exact date, and Anya's reporting dates.** Verified by web
-   search at implementation start, never guessed. Anya put the event about a month
-   out, while the franchise has historically held it in early August, so the two
-   need reconciling before the countdown means anything. If the real date is
-   nearer than 30 days, section 8's `newPerDay` math absorbs it and the app says
-   the schedule is compressed rather than pretending otherwise. `EVENT_DATE` is a
-   single constant in `app.js`.
+**ONE PIECE DAY '26 (Japan)** is at Makuhari Messe, International Exhibition Halls
+4 to 6:
+
+- **Saturday 2026-08-22**, Premiere Eve Festival, 13:00 to 18:00 JST. Global
+  popularity poll places 100 to 31 announced here.
+- **Sunday 2026-08-23**, main event, 9:00 to 18:30 JST. Poll top 30 announced here,
+  alongside franchise project updates.
+
+**ONE PIECE Fest 2026 (North America)**, the first of its kind, follows at Cosm Los
+Angeles in Hollywood Park:
+
+- **Monday 2026-08-24**, private VIP and press preview.
+- **Tuesday 2026-08-25 to Wednesday 2026-08-26**, public event.
+
+`EVENT_DATE = "2026-08-22"`, a single constant in `app.js`. That is 25 days from
+the start of this build, which is what drove the scheduling correction in
+section 8.
+
+**One ambiguity resolved by choosing the safer side.** Anya said "One Piece Day
+2026" without naming a city, and there are now two candidate assignments three
+days apart. The countdown targets the earliest date on which she could plausibly be
+reporting, 2026-08-22. If she is in fact covering the Los Angeles Fest, she gains
+three extra days of buffer. Had this defaulted the other way and she is in Japan,
+she would arrive three days underprepared, which is the failure mode worth
+engineering against. Correcting the constant is a one-line change either way, and
+she should confirm which event she is covering when she next picks this up.
 
 Settled by the approved design, and noted here only because both are trivially
 reversible: the app is named **Log Pose** (appears in `index.html` and
